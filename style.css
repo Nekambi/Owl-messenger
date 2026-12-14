@@ -1,0 +1,274 @@
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: radial-gradient(
+        ellipse at bottom, #253858, #080d1c 80%
+    );
+    color: #e8d5a5;
+    font-family: Georgia, serif;
+    text-align: center;
+    overflow-x: hidden;
+}
+
+h1 {
+    margin-top: 60px;
+    font-size: 42px;
+    letter-spacing: 5px;
+}
+
+#instruction {
+    font-style: italic;
+}
+
+.moon {
+    position: absolute;
+    top: 35px;
+    right: 10%;
+    width: 75px;
+    height: 75px;
+    background: #fff3cc;
+    border-radius: 50%;
+    box-shadow: 0 0 40px #fff3cc66;
+    z-index: -1;
+}
+
+.star {
+    position: fixed;
+    background: white;
+    border-radius: 50%;
+    z-index: -1;
+    animation: twinkle 3s infinite alternate;
+}
+
+.messenger {
+    position: relative;
+    width: min(300px, 85vw);
+    margin: 60px auto;
+    animation: arrival 3s ease-out both;
+}
+
+.owl {
+    width: 100%;
+    overflow: visible;
+    filter: drop-shadow(0 0 15px #ffffff22);
+}
+
+.wing-left {
+    transform-origin: 110px 100px;
+    animation: flap-left 0.8s ease-in-out infinite;
+}
+
+.wing-right {
+    transform-origin: 190px 100px;
+    animation: flap-right 0.8s ease-in-out infinite;
+}
+
+.envelope {
+    position: relative;
+    display: block;
+    margin: -20px auto 0;
+    width: 125px;
+    height: 80px;
+    background: #e9d7af;
+    border: 1px solid #bba67c;
+    border-radius: 3px;
+    cursor: pointer;
+    transition: transform 0.3s;
+}
+
+.envelope::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: #f5e6c6;
+    clip-path: polygon(0 0, 100% 0, 50% 65%);
+}
+
+.envelope:hover {
+    transform: scale(1.1);
+}
+
+.seal {
+    position: absolute;
+    top: 32px;
+    left: 47px;
+    width: 30px;
+    height: 30px;
+    background: #8b2028;
+    color: #e9c88d;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-family: Georgia, serif;
+    font-weight: bold;
+    box-shadow: 0 2px 4px #0005;
+}
+
+.letter {
+    width: min(440px, 90%);
+    margin: 30px auto;
+    padding: 35px;
+    background: #f1e2bd;
+    color: #4a3520;
+    border: 5px double #bca276;
+    box-shadow: 0 10px 40px #0006;
+    line-height: 1.8;
+    animation: reveal 0.8s ease-out;
+}
+
+.signature {
+    text-align: right;
+    font-style: italic;
+}
+
+#closeLetter {
+    padding: 10px 20px;
+    background: #70242a;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+@keyframes arrival {
+    from {
+        transform: translate(-120vw, -100px) scale(0.3);
+        opacity: 0;
+    }
+    to {
+        transform: translate(0, 0) scale(1);
+        opacity: 1;
+    }
+}
+
+@keyframes flap-left {
+    0%, 100% { transform: rotate(0deg); }
+    50% { transform: rotate(30deg); }
+}
+
+@keyframes flap-right {
+    0%, 100% { transform: rotate(0deg); }
+    50% { transform: rotate(-30deg); }
+}
+
+@keyframes twinkle {
+    from { opacity: 0.2; }
+    to { opacity: 0.9; }
+}
+
+@keyframes reveal {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Gentle floating movement */
+.owl {
+    animation: floating 3s ease-in-out infinite;
+}
+
+/* Magical envelope glow */
+.envelope {
+    animation: magical-glow 2s infinite alternate;
+}
+
+/* Keep the stars and moon visible */
+body {
+    isolation: isolate;
+}
+
+/* Golden title */
+h1 {
+    text-shadow: 0 0 20px #d4af3766;
+}
+
+@keyframes floating {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-12px);
+    }
+}
+
+@keyframes magical-glow {
+    from {
+        box-shadow: 0 0 5px #d4af3744;
+    }
+    to {
+        box-shadow: 0 0 25px #d4af37aa;
+    }
+}
+
+.letter {
+    text-align: left;
+    background: radial-gradient(
+        ellipse, #fff2d5, #e1c89b
+    );
+    font-size: 17px;
+}
+
+.letter-heading {
+    text-align: center;
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: #947344;
+}
+
+.letter h2 {
+    text-align: center;
+    font-weight: normal;
+    color: #76532f;
+}
+
+.ornament {
+    text-align: center;
+    color: #ad8b54;
+}
+
+.letter-seal {
+    width: 55px;
+    height: 55px;
+    margin: 20px auto;
+    border-radius: 45%;
+    background: #86282c;
+    color: #dcae82;
+    border: 4px double #b65c53;
+    display: grid;
+    place-items: center;
+    font-size: 30px;
+    box-shadow: 2px 3px 6px #0004;
+}
+
+.confidential {
+    text-align: center;
+    font-size: 11px;
+    font-style: italic;
+    color: #947344;
+}
+
+#closeLetter {
+    display: block;
+    margin: 20px auto 0;
+}
+
+@media (max-width: 600px) {
+    h1 {
+        font-size: 30px;
+    }
+
+    .letter {
+        padding: 22px;
+        font-size: 16px;
+    }
+}
